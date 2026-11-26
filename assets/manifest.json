@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "cards": {},
+  "stills": {
+    "hero-ring": {
+      "file": "stills/hero-ring.webp",
+      "small": "stills/hero-ring-800.webp",
+      "w": 1600,
+      "h": 1600,
+      "smallW": 800,
+      "smallH": 800,
+      "bytes": 144778,
+      "smallBytes": 61226,
+      "alpha": true,
+      "alt": "The white Meridian logo coin with its violet glow rim, two chrome chains crossing behind it",
+      "mood": "navy studio, the glossy logo coin, chrome chains, violet and cyan rims"
+    },
+    "badge": {
+      "file": "stills/badge.webp",
+      "small": "stills/badge-600.webp",
+      "w": 900,
+      "h": 1400,
+      "smallW": 600,
+      "smallH": 933,
+      "bytes": 47226,
+      "smallBytes": 27204,
+      "alpha": true,
+      "alt": "A Meridian Academy student card, navy with a violet panel and the white Meridian logo, hanging from a chain",
+      "mood": "navy glossy card, violet panel, white logo, violet and cyan rims"
+    }
+  },
+  "icons": [
+    {
+      "file": "favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "file": "favicon-32.png",
+      "type": "image/png",
+      "sizes": "32x32"
+    },
+    {
+      "file": "apple-touch-icon.png",
+      "type": "image/png",
+      "sizes": "180x180"
+    }
+  ],
+  "og": {
+    "file": "og.jpg",
+    "w": 1200,
+    "h": 630,
+    "bytes": 108872,
+    "quality": 88,
+    "alt": "Meridian Academy: learn how money actually grows. Start from zero.",
+    "mood": "the logo coin and two chrome chains on Meridian navy with the violet glow, the MERIDIAN wordmark"
+  },
+  "generator": "chain/assets-src/blender: brand.py (Blender renders) + encode_brand.py (brand pass, Meridian colours)",
+  "journeyCards": [],
+  "brand": "Meridian colours: navy studio, violet / lavender / cyan light (brand.py + encode_brand.py)",
+  "note": "fix r2: no card pictures in the journey any more (the user: \"i dont like the photo\"); C01, L01 and L03 moved to assets-src/retired-cards/fixr2/. The hero still and the OG image show the logo coin alone (no keycaps anywhere)."
+}
