@@ -116,6 +116,7 @@ export function createJourney({ gsap, stage, flags }) {
     el, id: el.id || [...el.classList].find((c) => c !== 'plane') || 'plane',
     p: parseFloat(el.dataset.p || '0'), k: parseFloat(el.dataset.k || '1'),
     p0: parseFloat(el.dataset.p || '0'), pPhone: el.dataset.pPhone != null ? parseFloat(el.dataset.pPhone) : null,
+    k0: parseFloat(el.dataset.k || '1'), kPhone: el.dataset.kPhone != null ? parseFloat(el.dataset.kPhone) : null,
     lx: null, ly: null, x: 0, y: 0, s: 1, vis: true, off: false, moving: false, tf: '',
   }));
   const captions = [...document.querySelectorAll('#stage figure.card')].map((fig) => ({
@@ -234,6 +235,9 @@ export function createJourney({ gsap, stage, flags }) {
     // integration: a plane may rest at another station on phones (data-p-phone), e.g. the labs heading at S3
     const phone = w / h < 1 || w <= 700;
     for (const pl of planes) pl.p = phone && pl.pPhone != null ? pl.pPhone : pl.p0;
+    // fill fix: and at another depth (data-k-phone): a smaller k passes quicker, so the "mind" note fits between
+    // "Skills that pay off" and "Real talk" on phones without peeking in at either one's station
+    for (const pl of planes) pl.k = phone && pl.kPhone != null ? pl.kPhone : pl.k0;
   }
 
   function placePlanes(project, dtMs) {

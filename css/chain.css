@@ -784,5 +784,67 @@ html:not(.js-journey) .ib-ages dd { margin-top: 6px; font-size: clamp(30px, 3.4v
 html:not(.js-journey) .ib-note { margin-top: 16px; font-size: 12px; }
 html:not(.js-journey) .pricing .ib3 { grid-column: 1 / -1; width: 100%; }
 @media (max-width: 760px) { html:not(.js-journey) .ib-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* fill fix: on a narrow static page the three start-age figures were wider than their columns, and the gradient text
+   lost its last letter ("$439K" read "$439") */
+@media (max-width: 520px) { html:not(.js-journey) .ib-ages { column-gap: 10px; } html:not(.js-journey) .ib-ages dd { font-size: clamp(17px, 5.5vw, 30px); } }
+
+/* ================================================================ notes (fill pass)
+   The user: "some of the things r like empty maybe fill it with like idk stuff while u go down the chain with info from
+   the website". Four short plain-text notes in the journey's empty stretches, in the site's own words (strings.json
+   notes). Laptops: lesson (p .31) upper right after the course rows; labdo (p .455) lower left under the hanging coin;
+   labset (p .525) right, under the big cyan links; mind (p .785) lower right after "Skills that pay off". Phones (a
+   plane is on screen from about 0.085 before its station to 0.06 after it, so a station of its own in the labs gap
+   would always show a neighbour's cut-off text): lesson .33; labdo and labset share one station (.505), stacked; mind
+   has its own station (.788) in the lower half, under the chain, and passes quicker there (data-k-phone .52, the
+   labs heading's depth), so it never peeks in at "Skills that pay off" (.73) or "Real talk" (.868). No panel, no blur,
+   no link, no picture: a cyan eyebrow, one bold line, at most one lavender-grey line. At its station no note has
+   another plane's text near it, and the chain stays clear of its glyphs (110 px or more on laptops, 65 px or more on
+   phones). They move with their plane like the info blocks (data-k .8); nothing else animates them. */
+.nb-e { font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #22D3EE; }
+.nb-h { font-weight: 800; letter-spacing: -.02em; color: #FFFFFF; text-wrap: balance; }
+.nb-h .sl { display: block; }
+.nb-s { font-weight: 500; color: #A3A6C8; text-wrap: balance; }
+.labset .nb-h { text-transform: uppercase; letter-spacing: -.01em; }
+html.js-journey .nb .nb-in { position: absolute; }
+html.js-journey .nb-e { font-size: .76cqw; line-height: 1; white-space: nowrap; }
+html.js-journey .nb-h { margin-top: .95cqw; }
+html.js-journey .nb-s { margin-top: .75cqw; font-size: max(.92cqw, 12px); line-height: 1.5; }
+html.js-journey .lesson .nb-in { left: 53cqw; top: 24cqh; width: 32cqw; }
+html.js-journey .lesson .nb-h { font-size: 1.8cqw; line-height: 1.12; }
+html.js-journey .labdo .nb-in { left: 6cqw; top: 66cqh; width: 34cqw; }
+html.js-journey .labdo .nb-h { font-size: 1.9cqw; line-height: 1.1; white-space: nowrap; }
+html.js-journey .labset .nb-in { left: 53cqw; top: 54cqh; width: 36cqw; }
+html.js-journey .labset .nb-h { font-size: 2cqw; line-height: 1.04; white-space: nowrap; }
+html.js-journey .mind .nb-in { left: 50cqw; top: 60cqh; width: 34cqw; }
+html.js-journey .mind .nb-h { font-size: 1.9cqw; line-height: 1.1; }
+html.js-journey .mind .nb-s { max-width: 30cqw; }
+/* phones and portrait tablets: the info blocks' centred column (u = 1 cqw, capped at .4621 cqh on wider portrait screens) */
+@media (max-aspect-ratio: 4/5), (max-width: 700px) {
+  html.js-journey .nb { --u: 1cqw; }
+  html.js-journey .nb .nb-in { left: calc(50cqw - 44 * var(--u)); width: calc(88 * var(--u)); }
+  html.js-journey .nb-e { font-size: calc(2.8 * var(--u)); }
+  html.js-journey .nb-h, html.js-journey .labdo .nb-h, html.js-journey .labset .nb-h { margin-top: calc(2.6 * var(--u)); white-space: normal; }
+  html.js-journey .nb-s { margin-top: calc(2 * var(--u)); font-size: calc(3.5 * var(--u)); line-height: 1.5; }
+  html.js-journey .lesson .nb-in { top: 22cqh; }
+  html.js-journey .lesson .nb-h { font-size: calc(6 * var(--u)); }
+  html.js-journey .labdo .nb-in { top: 47cqh; }
+  html.js-journey .labdo .nb-h { font-size: calc(6.4 * var(--u)); }
+  html.js-journey .labset .nb-in { top: 63cqh; }
+  html.js-journey .labset .nb-h { font-size: calc(5.6 * var(--u)); }
+  html.js-journey .labset .nb-h .sl { display: inline; }
+  html.js-journey .labset .nb-h .sl + .sl::before { content: " "; }
+  html.js-journey .mind .nb-in { top: 54cqh; }   /* its own station, in the empty lower half under the chain */
+  html.js-journey .mind .nb-h { font-size: calc(6.6 * var(--u)); }
+  html.js-journey .mind .nb-s { max-width: calc(78 * var(--u)); }   /* keeps clear of "Real talk" entering on the right */
+}
+@media (max-aspect-ratio: 4/5) and (min-width: 701px) {
+  html.js-journey .nb { --u: min(1cqw, .4621cqh); }
+}
+/* static mode (reduced motion, no WebGL): short blocks in the page flow, in journey order */
+html:not(.js-journey) .nb { max-width: 40em; margin-top: 64px; }
+html:not(.js-journey) .nb-e { font-size: 12.5px; line-height: 1; }
+html:not(.js-journey) .nb-h { margin-top: 14px; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.15; }
+html:not(.js-journey) .labset .nb-h { font-size: clamp(24px, 2.6vw, 38px); line-height: 1.04; }
+html:not(.js-journey) .nb-s { margin-top: 10px; font-size: 16px; line-height: 1.6; }
 .a-light .wrap { position: relative; }
 /* brand pass: the nav sits on its own navy glass pill, so it always reads (no halo needed) */
