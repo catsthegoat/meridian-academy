@@ -59,7 +59,7 @@ button { font: inherit; color: inherit; }
 
 /* ================================================================ pill buttons (hero, CTA, nav, after) */
 .pill {
-  --ph: 44px; --pp: 20px; --pi: 4px; --pcs: 36px; --pg: 14px; --pfs: 12;
+  --ph: 44px; --pp: 20px; --pi: 4px; --pcs: 36px; --pg: 14px; --pfs: 20;
   --pbg: #7C3AED; --pfg: #fff; --pfg-h: #3B0F8C; --pcbg: #fff; --pcfg: #7C3AED;
   position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: var(--pg);
   height: var(--ph); padding: 0 var(--pi) 0 var(--pp); border-radius: 999px; overflow: hidden;
@@ -202,7 +202,7 @@ html.js-journey.intro-done .hero h1 .ln { overflow: visible; }
 html.js-journey .hero h1 .li { display: inline-block; }
 html.js-journey .hero .btns { position: absolute; left: 2.6cqw; top: calc(29.6cqh + 8.8cqw); display: flex; align-items: center; gap: 2cqw; }
 html.js-journey .hero .pill-hero {
-  --ph: 3.1cqw; --pp: 1.45cqw; --pi: .28cqw; --pcs: 2.54cqw; --pg: 1.2cqw; --pfs: 11; --pshift: .3cqw;
+  --ph: 3.1cqw; --pp: 1.45cqw; --pi: .28cqw; --pcs: 2.54cqw; --pg: 1.2cqw; --pfs: 17; --pshift: .3cqw;
   font-size: .95cqw; box-shadow: 0 .5cqw 1.9cqw rgba(124, 58, 237, .45), 0 .1cqw .25cqw rgba(0, 0, 0, .25);
 }
 html.js-journey .hero .tlink { --tcs: 2.5cqw; font-size: .95cqw; font-weight: 700; gap: .55cqw; }
@@ -238,31 +238,31 @@ html.js-journey .statement .sl { display: block; }
    measured in the frame: dividers at y 532 / 662 / 727 / 793 / 859 px, labels 2 vw (32 px) at x 112 px, circle at 62 %. */
 html.js-journey .rows { color: #fff; }
 html.js-journey .rowlist { position: absolute; left: 5cqw; width: 75cqw; top: 60.4cqh; border-bottom: 1px solid rgba(167, 139, 250, .3); }
-html.js-journey .row { --ct: 2.28cqh; position: relative; border-top: 1px solid rgba(167, 139, 250, .3); }
+html.js-journey .row { --ct: 2.28cqh; --rf: min(1.95cqw, 3.2cqh); --go: min(3.8cqw, 5.4cqh); position: relative; border-top: 1px solid rgba(167, 139, 250, .3); }
 html.js-journey .row.is-open { --ct: 2.07cqh; }
 html.js-journey .row-h { margin: 0; font-size: inherit; }
 html.js-journey .row-btn {
   /* a button centres its content vertically in a fixed height, so the height comes from padding instead */
-  display: block; position: relative; width: 100%; height: auto; padding: calc(var(--ct) - .3646cqw) 6cqw calc(7cqh - var(--ct) - 1.9354cqw) 9.1cqw; margin: 0; border: 0; background: none; cursor: pointer; text-align: left; color: #fff;
+  display: block; position: relative; width: 100%; height: auto; padding: calc(var(--ct) - .187 * var(--rf)) 6cqw max(0px, calc(7cqh - var(--ct) - .9925 * var(--rf))) 9.1cqw; margin: 0; border: 0; background: none; cursor: pointer; text-align: left; color: #fff;
   -webkit-tap-highlight-color: transparent; transition: padding .4s var(--ease-out);
 }
 html.js-journey .row.is-open .row-btn { padding-bottom: .04cqw; }
-html.js-journey .row-btn .ix { position: absolute; left: 2.3cqw; top: calc(var(--ct) + .5cqw); font: 700 1cqw/1 var(--font); letter-spacing: .04em; color: #22D3EE; transition: top .4s var(--ease-out); }
-html.js-journey .row-btn .rl { display: inline-block; font: 800 1.95cqw/1 var(--font); text-transform: uppercase; letter-spacing: -.005em; white-space: nowrap; color: #FFFFFF; transition: transform .4s var(--ease-out), color .3s ease; }
+html.js-journey .row-btn .ix { position: absolute; left: 2.3cqw; top: calc(var(--ct) + .256 * var(--rf)); font: 700 min(1cqw, 1.65cqh)/1 var(--font); letter-spacing: .04em; color: #22D3EE; transition: top .4s var(--ease-out); }
+html.js-journey .row-btn .rl { display: inline-block; font: 800 var(--rf)/1 var(--font); text-transform: uppercase; letter-spacing: -.005em; white-space: nowrap; color: #FFFFFF; transition: transform .4s var(--ease-out), color .3s ease; }
 html.js-journey .row.is-open .row-btn .rl { transform: translateX(.6cqw); }
 @media (hover: hover) { html.js-journey .row:not(.is-open) .row-btn:hover .rl { color: #C4B5FD; } }
 html.js-journey .row-b { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease-out); }
 html.js-journey .row.is-open .row-b { grid-template-rows: 1fr; }
 html.js-journey .row-in { min-height: 0; overflow: hidden; padding: 0 0 0 9.1cqw; }
-html.js-journey .row .rd { max-width: 36cqw; margin-top: calc(5.65cqh - 2.114cqw); font: 500 .84cqw/1.55 var(--font); color: #B9BCDD; opacity: 0; transition: opacity .3s ease; }   /* fix2 (critic #18) */
+html.js-journey .row .rd { max-width: 36cqw; margin-top: calc(5.65cqh - 1.084 * var(--rf)); font: 500 .84cqw/1.55 var(--font); color: #B9BCDD; opacity: 0; transition: opacity .3s ease; }   /* fix2 (critic #18) */
 html.js-journey .row .rm { display: none; margin: .4cqh 0 1.03cqh; font: 500 .45cqw/1 var(--font); letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .45); opacity: 0; transition: opacity .3s ease; }
 html.js-journey .row.is-open .rd, html.js-journey .row.is-open .rm { opacity: 1; transition-delay: .08s; }
 html.js-journey .row-go {
-  position: absolute; left: 71.2cqw; top: calc(3.5cqh - 1.9cqw); width: 3.8cqw; height: 3.8cqw; display: grid; place-items: center; color: #FFFFFF; text-decoration: none; border-radius: 50%;
+  position: absolute; left: calc(75cqw - var(--go)); top: calc(3.5cqh - var(--go) / 2); width: var(--go); height: var(--go); display: grid; place-items: center; color: #FFFFFF; text-decoration: none; border-radius: 50%;
   background: rgba(124, 58, 237, .2); box-shadow: inset 0 0 0 1.5px rgba(167, 139, 250, .6);
   transition: top .4s var(--ease-out), background-color .3s ease; -webkit-tap-highlight-color: transparent;
 }
-html.js-journey .row-go .chev { font: 700 2cqw/1 var(--font); font-style: normal; margin-top: -.12em; transition: opacity .3s ease, transform .4s var(--ease-out); }
+html.js-journey .row-go .chev { font: 700 calc(.53 * var(--go))/1 var(--font); font-style: normal; margin-top: -.12em; transition: opacity .3s ease, transform .4s var(--ease-out); }
 html.js-journey .row-go .circ { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: #7C3AED; color: #FFFFFF; box-shadow: 0 .4cqw 1.6cqw rgba(124, 58, 237, .55); transform: scale(0); transition: transform .45s var(--ease-out), color .3s ease; }
 html.js-journey .row.is-open .row-go .chev { opacity: 0; transform: scale(.4); }
 html.js-journey .row.is-open .row-go .circ { transform: scale(1); }
@@ -282,7 +282,7 @@ html.js-journey .cta h2 { position: absolute; left: 7.6cqw; top: calc(32cqh - .1
 html.js-journey .cta .cl { display: block; }
 html.js-journey .cta .cta-btn { position: absolute; left: 7.6cqw; top: calc(32cqh + 3 * .98 * 3.85cqw + .7 * 3.85cqw + 6cqh); }
 html.js-journey .cta .pill-cta {
-  --ph: 4.3cqw; --pp: 2.15cqw; --pi: .32cqw; --pcs: 3.66cqw; --pg: 1.25cqw; --pfs: 9; --pshift: .3cqw;
+  --ph: 4.3cqw; --pp: 2.15cqw; --pi: .32cqw; --pcs: 3.66cqw; --pg: 1.25cqw; --pfs: 15; --pshift: .3cqw;
   font-size: 1.2cqw; box-shadow: 0 .6cqw 2.4cqw rgba(124, 58, 237, .5);
 }
 html.js-journey .cta .fine { position: absolute; left: 7.7cqw; top: calc(32cqh + 3 * .98 * 3.85cqw + .7 * 3.85cqw + 6cqh + 4.3cqw + 2.2cqh); max-width: 34cqw; font: 500 .78cqw/1.5 var(--font); color: #A3A6C8; letter-spacing: .01em; pointer-events: auto; }

@@ -74,7 +74,7 @@ function make({ canvas, tier = 'high', assetBase = './assets/', seed = 7, onLoad
   const props = createProps({ tier, mats }); scene.add(props.root);
   const badge = createBadge({ tier, mats }); scene.add(badge.root, badge.hang);
   void assetBase; void rng;
-  const post = hi || aaMode === 'fxaa' ? createPost(renderer, scene, camera, { blur: hi, fxaa: antialias && aaMode === 'fxaa' }) : null;
+  const post = hi || aaMode === 'fxaa' ? createPost(renderer, scene, camera, { blur: false /* the half-res smear left grainy dark dots on the chain */, fxaa: antialias && aaMode === 'fxaa' }) : null;
 
   // ---------- a lost and restored WebGL context (fix, QA #2) ----------
   // iOS Safari after the tab sat in the background, memory pressure, GPU resets. three re-uploads geometry and textures

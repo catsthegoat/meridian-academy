@@ -13,6 +13,41 @@ import { clamp, sstep, seg, easeOutCubic, lerp, TAU } from './util.js';
 // centre spacing of interlocked links (inner length minus one wire = L - 2 d), so neighbours touch.
 const LW = 1, LD = 0.26, LL = 1.75;
 export const LINK_TORUS_LEN = LL, PITCH = LL - 2 * LD, PULL = 0.35;
+
+// Gaussian-smooth a uniformly sampled path (spacing DS) with sigma sigW world units, then resample it at uniform arc
+// length; the link-size multiplier, the arc-length labels and C.L follow the new arc length.
+function roundCorners(P, MS, NS, sigW, C, L) {
+  const sg = sigW / DS, R = Math.ceil(3 * sg), w = new Float32Array(R + 1);
+  for (let k = 0; k <= R; k++) w[k] = Math.exp(-0.5 * (k / sg) * (k / sg));
+  const Q = new Float32Array(NS * 3);
+  for (let i = 0; i < NS; i++) {
+    let x = 0, y = 0, z = 0, ws = 0;
+    for (let k = -R; k <= R; k++) {
+      const j = i + k; if (j < 0 || j >= NS) continue;   // ends: only the samples that exist (the ends stay put)
+      const ww = w[k < 0 ? -k : k]; x += P[j * 3] * ww; y += P[j * 3 + 1] * ww; z += P[j * 3 + 2] * ww; ws += ww;
+    }
+    Q[i * 3] = x / ws; Q[i * 3 + 1] = y / ws; Q[i * 3 + 2] = z / ws;
+  }
+  const cum = new Float64Array(NS);
+  for (let i = 1; i < NS; i++) cum[i] = cum[i - 1] + Math.hypot(Q[i * 3] - Q[i * 3 - 3], Q[i * 3 + 1] - Q[i * 3 - 2], Q[i * 3 + 2] - Q[i * 3 - 1]);
+  const L2 = cum[NS - 1], N2 = Math.floor(L2 / DS) + 2;
+  const P2 = new Float32Array(N2 * 3), MS2 = new Float32Array(N2), U2 = new Float64Array(N2);
+  let j = 0;
+  for (let i = 0; i < N2; i++) {
+    const s = Math.min(L2, i * DS);
+    while (j < NS - 2 && cum[j + 1] < s) j++;
+    const a = Math.min(1, (s - cum[j]) / Math.max(1e-9, cum[j + 1] - cum[j]));
+    for (let c = 0; c < 3; c++) P2[i * 3 + c] = Q[j * 3 + c] + (Q[j * 3 + 3 + c] - Q[j * 3 + c]) * a;
+    MS2[i] = MS[j] + (MS[j + 1] - MS[j]) * a;
+    if (i) U2[i] = U2[i - 1] + DS * 2 / (MS2[i] + MS2[i - 1]);
+  }
+  // labels were arc lengths on the old path: old sample index -> new arc length
+  const remap = (s) => { const fi = Math.min(NS - 1.001, Math.max(0, s / DS)), k = fi | 0, a = fi - k; return cum[k] + (cum[k + 1] - cum[k]) * a; };
+  for (const k in C.labels) C.labels[k] = remap(C.labels[k]);
+  C.L = L2;
+  return { NS: N2, P: P2, MS: MS2, U: U2, L: L2 };
+}
+
 export function stadiumLinkGeometry(radial = 12, arcSeg = 14, wireK = 1) {
   const a = LW / 2 - LD / 2, h = LL / 2 - LD / 2 - a, rw = (LD / 2) * wireK;   // centre-line semicircle radius, straight half-length, wire radius
   // centre line in the XY plane (Y = long axis): right straight (up), top arc, left straight (down), bottom arc
@@ -100,11 +135,11 @@ export function createChain({ tier, mat }) {
     // 2. dense sampling in curve parameter, cumulative length
     const SUB = 160, M = (pts.length - 1) * SUB, dense = new Float32Array((M + 1) * 3), cum = new Float64Array(M + 1), v = new Vector3(), qd = new Float32Array(M + 1);
     for (let i = 0; i <= M; i++) { const sg = Math.min(pts.length - 2, Math.floor(i / SUB)), fr = i / SUB - sg; qd[i] = qs[sg] + (qs[sg + 1] - qs[sg]) * fr; curve.getPoint(i / M, v); dense[i * 3] = v.x; dense[i * 3 + 1] = v.y; dense[i * 3 + 2] = v.z; if (i) cum[i] = cum[i - 1] + Math.hypot(v.x - dense[i * 3 - 3], v.y - dense[i * 3 - 2], v.z - dense[i * 3 - 1]); }
-    const L = cum[M]; C.L = L;
+    let L = cum[M]; C.L = L;
     C.labels = {}; for (const k in labels) C.labels[k] = cum[labels[k] * SUB];
     // 3. resample at uniform arc length
-    const NS = Math.floor(L / DS) + 2, P = new Float32Array(NS * 3), T = new Float32Array(NS * 3), N = new Float32Array(NS * 3);
-    const MS = new Float32Array(NS), U = new Float64Array(NS);
+    let NS = Math.floor(L / DS) + 2, P = new Float32Array(NS * 3);
+    let MS = new Float32Array(NS), U = new Float64Array(NS);
     let j = 0;
     for (let i = 0; i < NS; i++) {
       const s = Math.min(L, i * DS);
@@ -115,7 +150,11 @@ export function createChain({ tier, mat }) {
       MS[i] = linkMult(qd[j] + (qd[j + 1] - qd[j]) * a, phone);
       if (i) U[i] = U[i - 1] + DS * 2 / (MS[i] + MS[i - 1]);
     }
+    // round the sharp V bends (where the path climbs off screen and comes back): a Gaussian over ~1 link, then
+    // resample at uniform arc length again, so links never pile into a knot at a corner
+    ({ NS, P, MS, U, L } = roundCorners(P, MS, NS, phone ? 0.7 : 0.95, C, L));
     C.MS = MS; C.U = U;
+    const T = new Float32Array(NS * 3), N = new Float32Array(NS * 3);
     for (let i = 0; i < NS; i++) {
       const a = Math.max(0, i - 1), b = Math.min(NS - 1, i + 1);
       let tx = P[b * 3] - P[a * 3], ty = P[b * 3 + 1] - P[a * 3 + 1], tz = P[b * 3 + 2] - P[a * 3 + 2]; const l = Math.hypot(tx, ty, tz) || 1;

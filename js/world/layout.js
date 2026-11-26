@@ -125,10 +125,11 @@ export const CHAIN_KEYS = [
   [0.425, 80, 45, 0.85], [0.455, 55, -25, 0.7], [0.486, 24, -14, 0.46],
   [0.486, 28, 7, 0.46], [0.486, 31, 12, 0.48],   // integration: entry links at the S4 size (k 0.35 made one huge ring at the top) [0.486, 60, 18, 0.5], [0.486, 100, 29, 0.52], [0.486, 118, 33, 0.6],
   // top sweep
-  [0.55, 0, 4, 0.34], [0.55, 50, 12, 0.32], [0.55, 100, 26, 0.36],   // integration: lower, like f0390..f0394
+  [0.55, 0, 4, 0.4], [0.55, 50, 12, 0.42], [0.55, 100, 28, 0.55],   // integration: lower, like f0390..f0394
   // S5 diagonal (behind L03)
   // hero pass: the right half runs lower, under the L03 caption instead of through it
-  [0.611, 0, 30, 0.7], [0.611, 15, 40, 0.75], [0.611, 29, 50, 0.9], [0.611, 45, 58, 0.85], [0.611, 62, 73, 0.9], [0.611, 86, 92, 0.95], [0.611, 110, 100, 1.0],
+  [0.611, 29, 50, 0.9],   // fix: the (0, 30) and (15, 40) keys doubled the path straight back into the depth (an end-on knot at p 0.55-0.57)
+  [0.611, 45, 58, 0.85], [0.611, 62, 73, 0.9], [0.611, 86, 92, 0.95], [0.611, 110, 100, 1.0],
   // S6 middle, rising right
   [0.73, 0, 64, 0.7], [0.73, 50, 55, 0.75], [0.73, 100, 47, 0.8], [0.73, 115, 45, 0.85],
   // S7 wave, upper third

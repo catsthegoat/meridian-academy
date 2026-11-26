@@ -3,7 +3,7 @@
 // card clicks, focus -> station, and pointer forwarding to the world (mono pass: no colour swatches).
 
 const INTERACTIVE = 'a, button, summary, input, label, select, textarea, [data-ui]';
-export const ANCHOR_P = { top: 0, course: 0.246, labs: 0.391, pricing: 1.0 };
+export const ANCHOR_P = { top: 0, course: 0.238, labs: 0.391, pricing: 1.0 };   // course 0.246 -> 0.238: the row numbers sat off the left edge
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export function createUI({ app }) {
